@@ -1,5 +1,6 @@
-import { mkdirSync as mkDirPetty, writeFileSync as wrPetty } from "node:fs";
-const dirPetty = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkDirPetty(dirPetty, { recursive: true });
-const linePetty = "Every day it asks if I love it; \"No\" means \"ask tomorrow,\" so I've declined the same proposal for three years.";
-wrPetty(`${dirPetty}/entry.txt`, linePetty);
+import { writeFileSync as emit, mkdirSync as ensureDir } from "node:fs";
+import { join as stitch } from "node:path";
+const destination = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+ensureDir(destination, { recursive: true });
+const verdict = "My picnic got rained on under a 'clear skies' forecast, which the app edited to rain — retroactively, at 11:58 p.m.";
+emit(stitch(destination, "entry.txt"), verdict + "\n", "utf8");
